@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>萬象羅盤｜東西方命理一站全收</title>
+<meta name="description" content="八字、紫微斗數、西洋星盤、塔羅、六爻、梅花易數、求籤擲筊、農民曆擇日、合婚配對、風水羅盤、數字能量、解夢，東西方命理工具一站全收。">
+<meta name="theme-color" content="#05070F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+TC:wght@600;900&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/hub/hub.css">
+<link rel="stylesheet" href="assets/hub/cases.css">
+<link rel="stylesheet" href="assets/hub/shushu.css">
+<link rel="stylesheet" href="assets/hub/west.css">
+<link rel="stylesheet" href="assets/hub/astro2.css">
+<link rel="stylesheet" href="assets/hub/ziwei.css">
+<link rel="stylesheet" href="assets/hub/divine.css">
+<link rel="stylesheet" href="assets/hub/life.css">
+<link rel="stylesheet" href="assets/hub/ui.css">
+<script>
+/* 舊的職運羅盤分享連結（?b=… 或 ?sample=…）轉到職運羅盤頁面 */
+(function(){var q=location.search;if(/[?&](b|sample)=/.test(q))location.replace("https://dong0209.github.io/fortune-telling/"+q+location.hash)})();
+</script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="topbar wrap hub-top">
+  <a class="brand-mini" href="#/"><span class="seal" aria-hidden="true">萬<br>象</span>萬象羅盤</a>
+  <nav class="top-nav" aria-label="主要分類">
+    <a href="#/" data-tab="home">今日</a>
+    <a href="#/explore?c=divine" data-tab="divine">占卜</a>
+    <a href="#/explore?c=chart" data-tab="chart">命盤</a>
+    <a href="#/explore?c=daily" data-tab="daily">曆法工具</a>
+    <a href="#/explore?c=life" data-tab="life">生活</a>
+    <a href="#/me" data-tab="me">我的</a>
+  </nav>
+  <div id="account" aria-live="polite"></div>
+</header>
+
+<main id="view" class="wrap" tabindex="-1"><p class="loading">載入中…</p></main>
+
+<nav class="bottom-nav" aria-label="主要分類">
+  <a href="#/" data-tab="home"><span aria-hidden="true">☀</span>今日</a>
+  <a href="#/explore?c=divine" data-tab="divine"><span aria-hidden="true">☯</span>占卜</a>
+  <a href="#/explore?c=chart" data-tab="chart"><span aria-hidden="true">✶</span>命盤</a>
+  <a href="#/explore?c=daily" data-tab="daily"><span aria-hidden="true">曆</span>曆法</a>
+  <a href="#/me" data-tab="me"><span aria-hidden="true">◎</span>我的</a>
+</nav>
+
+<footer class="wrap">
+  <nav><a href="https://dong0209.github.io/fortune-telling/" target="_blank" rel="noopener">職運羅盤（職涯深度報告）</a> · <a href="privacy.html">隱私權說明</a></nav>
+  <div>萬象羅盤以傳統命理、占星與占卜規則做程式化推算，屬於自我探索與娛樂參考，不構成醫療、法律、財務或職涯建議。你輸入的生辰、命例和設定只存在這台裝置的瀏覽器裡，不會上傳。</div>
+  <div>開源元件：lunar-javascript、iztro、astronomy-engine（MIT）、OpenCC（Apache-2.0）；出生地資料：GeoNames（CC BY 4.0）。塔羅、雷諾曼、盧恩、解夢、籤詩白話解說為本站原創文字。</div>
+</footer>
+
+<dialog id="loginDlg" aria-labelledby="loginTitle">
+  <div class="dlg-head"><h3 id="loginTitle">登入／註冊</h3><button type="button" class="btn-text" data-close>關閉</button></div>
+  <form id="loginForm">
+    <p class="small muted" style="margin-top:0">輸入 Email，我們會寄一封登入連結給你。第一次使用會自動建立帳號。</p>
+    <div class="field"><label for="loginEmail">Email</label><input type="email" id="loginEmail" required autocomplete="email" placeholder="you@example.com"></div>
+    <button class="btn-gold" type="submit">寄送登入連結</button>
+    <p class="small" id="loginMsg" role="status"></p>
+  </form>
+</dialog>
+
+<script src="assets/sky.js" defer></script>
+<script src="assets/vendor/lunar.js" defer></script>
+<script src="assets/vendor/lunar-tw.js" defer></script>
+<script src="assets/lib/core.js" defer></script>
+<script src="assets/lib/iching.js" defer></script>
+<script src="assets/lib/fengshui.js" defer></script>
+<script src="assets/lib/numbers.js" defer></script>
+<script src="assets/lib/birth.js" defer></script>
+<script src="assets/lib/almanac.js" defer></script>
+<script src="assets/lib/bazi.js" defer></script>
+<script src="assets/lib/astro.js" defer></script>
+<script src="assets/lib/draw.js" defer></script>
+<script src="assets/lib/liuren.js" defer></script>
+<script src="assets/lib/qimen.js" defer></script>
+<script src="assets/lib/qizheng.js" defer></script>
+<script src="assets/lib/humandesign.js" defer></script>
+<script src="assets/lib/astro2.js" defer></script>
+<script src="assets/lib/ziwei-ext.js" defer></script>
+<script src="assets/lib/shensha.js" defer></script>
+<script src="assets/lib/cases-util.js" defer></script>
+<script src="assets/hub/app.js" defer></script>
+<script src="assets/hub/cases-store.js" defer></script>
+<script src="assets/hub/settings.js" defer></script>
+<script src="assets/hub/mods-calendar.js" defer></script>
+<script src="assets/hub/mods-charts.js" defer></script>
+<script src="assets/hub/mods-divine.js" defer></script>
+<script src="assets/hub/mods-life.js" defer></script>
+<script src="assets/hub/mods-bazi.js" defer></script>
+<script src="assets/hub/mods-ziwei.js" defer></script>
+<script src="assets/hub/mods-astro.js" defer></script>
+<script src="assets/hub/mods-cases.js" defer></script>
+<script src="assets/hub/mods-research.js" defer></script>
+<script src="assets/hub/mods-crm.js" defer></script>
+<script src="assets/hub/mods-shushu.js" defer></script>
+<script src="assets/hub/mods-west2.js" defer></script>
+<script src="assets/hub/mods-wiki.js" defer></script>
+<script src="assets/hub/tools-ui.js" defer></script>
+<script src="assets/hub/boot.js" defer></script>
+</body>
+</html>
