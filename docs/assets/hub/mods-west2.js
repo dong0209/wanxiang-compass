@@ -368,6 +368,7 @@ HUB.register("humandesign",{title:"人類圖",cat:"chart",icon:"◈",isNew:true,
   function draw(){
     var dv=dayIn.value.split("-").map(Number), isToday=dayIn.value===now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
     var tms=isToday?Date.now():Date.UTC(dv[0],dv[1]-1,dv[2],4,0); /* 非今天取台灣中午 */
+    if(!isFinite(tms)||dv.length<3||dv.some(isNaN)){out.innerHTML='<p class="small muted">請選一個日期。</p>';return}
     var T=HD.transit(R,tms,o), act={};
     Object.keys(R.activations).forEach(function(k){act[k]=Object.assign({},R.activations[k])});
     T.positions.forEach(function(x){act[x.gate]=act[x.gate]||{p:false,d:false};act[x.gate].t=true});

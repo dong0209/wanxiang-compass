@@ -437,7 +437,7 @@ function castCompute(p,m,cx){
     var a=cx.yearZhi+1+cx.lm+cx.ld, b=a+hz+1;R=I.meihuaByTime(cx.yearZhi,cx.lm,cx.ld,hz,opt);
     note="時間起卦：年支"+C.ZHI[cx.yearZhi]+"（"+(cx.yearZhi+1)+"）＋農曆 "+cx.lm+" 月＋"+cx.ld+" 日＝"+a+"，取上卦"+I.TRI[m8(a)].n+"；再加"+hn+"＝"+b+"，取下卦"+I.TRI[m8(b)].n+"；"+b+" 除以 6，動爻第 "+R.moving+" 爻";
   }else if(m==="num"){
-    var nums=($(p+"Num").value.match(/\d+/g)||[]).map(Number).filter(function(n){return n>0}).slice(0,3);
+    var nums=($(p+"Num").value.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).match(/\d+/g)||[]).map(Number).filter(function(n){return n>0}).slice(0,3);
     if(!nums.length)throw new Error("請輸入一到三個正整數");
     var addH=$(p+"NumH").checked;R=I.meihuaByNumbers(nums,hz,{monthZhi:cx.monthZhi,addHour:addH});
     note="報數 "+nums.join("、")+(nums.length===1||(nums.length===2&&addH)?"，加"+hn:"")+"：上卦"+R.hex.upper+"、下卦"+R.hex.lower+"，動爻第 "+R.moving+" 爻";
@@ -545,11 +545,11 @@ HUB.register("liuyao",{title:"六爻占卜",cat:"divine",icon:"爻",desc:"搖錢
   /* 搖錢 */
   var vals=[], auto=null;
   function linesPreview(id,list){$(id).innerHTML=list.map(function(v){return '<i class="ln'+(v%2?"":" yin")+(v===6||v===9?" mv":"")+'"></i>'}).reverse().join("")}
-  function redraw(){linesPreview("lyLines",vals);$("lyProg").textContent=vals.length<6?"第 "+(vals.length+1)+" 次（"+I.POS_NAME[vals.length]+"）":"六爻已成："+vals.map(function(v){return YAO_NAME[v].split(" ")[0]}).join("、");$("lyToss").disabled=$("lyAuto").disabled=vals.length>=6}
+  function redraw(){if(!$("lyLines"))return;linesPreview("lyLines",vals);$("lyProg").textContent=vals.length<6?"第 "+(vals.length+1)+" 次（"+I.POS_NAME[vals.length]+"）":"六爻已成："+vals.map(function(v){return YAO_NAME[v].split(" ")[0]}).join("、");$("lyToss").disabled=$("lyAuto").disabled=vals.length>=6}
   function tossOne(){
     if(vals.length>=6)return;var t=I.tossCoins(), coins=document.querySelectorAll("#lyCoins .coin");
     coins.forEach(function(c,i){c.classList.remove("flip");void c.offsetWidth;c.classList.add("flip");var b=i<t.backs;c.classList.toggle("back",b);c.textContent=b?"背":"字"});
-    vals.push(t.value);setTimeout(function(){redraw();if(vals.length===6)finish(vals.slice(),"coin")},450);
+    vals.push(t.value);var n=vals.length;setTimeout(function(){if(!$("lyLines"))return;redraw();if(n===6&&vals.length===6)finish(vals.slice(),"coin")},450);
   }
   $("lyToss").onclick=tossOne;
   $("lyAuto").onclick=function(){if(auto)return;auto=setInterval(function(){if(vals.length>=6){clearInterval(auto);auto=null;return}tossOne()},520)};

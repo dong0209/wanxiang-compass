@@ -69,7 +69,9 @@ function openPick(root,cell,first){
     terms.map(function(t,i){return '<button type="button" class="ss-term ss-chip" data-k="'+esc(t.dataset.k)+'" data-t="'+esc(t.dataset.t)+'" data-i="'+i+'">'+esc(chipLabel(t))+'</button>'}).join("")+'</div>';
   var idx=Math.max(0,terms.indexOf(first));
   showTerm(root,pk.querySelectorAll(".ss-chip")[idx],pk);
-  reveal(pk);
+  /* 讓「按鈕清單＋說明」一起看得見；放不下就至少讓清單頂端靠上 */
+  var a=pk.getBoundingClientRect(), z=root._ssBox.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
+  if(a.top<60||z.bottom>vh)window.scrollBy({top:a.top-70,behavior:"smooth"});
 }
 function bindInfo(root,box,sys,lookup){
   HUB.data("wiki").then(function(w){WIKI=Array.isArray(w)?w:null});
